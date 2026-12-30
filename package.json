@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy:dry-run": "bun run build && cf deploy dist --dry-run",
+    "deploy": "bun run build && cf deploy dist"
   },
   "dependencies": {
     "@oddbird/popover-polyfill": "^0.4.2",
@@ -14,6 +16,7 @@
   },
   "devDependencies": {
     "@webgpu/types": "^0.1.64",
+    "cf": "^1.4.0",
     "typescript": "^5.8.3",
     "vite": "^6.2.0"
   }

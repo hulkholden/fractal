@@ -2,7 +2,7 @@
 
 A WebGPU-based realtime Mandelbrot and Julia set explorer built with TypeScript, WGSL compute shaders, and Vite. Maintains a responsive **60Hz** framerate while panning and zooming, automatically refines to full HiDPI resolution with **8× supersampling (SSAA)** and deep iteration counts when stationary, and renders continuously flowing, ever-changing gradients in perceptual **Oklab** color space.
 
-**Live Site:** https://hulkholden.github.io/fractal/
+**Live Site:** https://fractal.holden.dev/
 
 > Requires a browser with WebGPU enabled (Chrome, Edge, or Safari with WebGPU support).
 
@@ -86,7 +86,7 @@ Share or deep-link directly to any location and palette:
 - `orbit=1` — start with animated Julia `c`-orbit enabled
 - `palette` — `ultra-classic`, `prism-dream`, `bioluminescent`, `aurora`, `solar-corona`, or `iridescent-opal`
 
-Example: `https://hulkholden.github.io/fractal/?bookmark=subfloat-44&palette=solar-corona`
+Example: `https://fractal.holden.dev/?bookmark=subfloat-44&palette=solar-corona`
 
 ---
 
@@ -112,7 +112,8 @@ Example: `https://hulkholden.github.io/fractal/?bookmark=subfloat-44&palette=sol
 │   └── ui/
 │       ├── bookmarks.ts               # Curated FP32, DF64, and ultra-deep perturbation destinations
 │       └── controls.ts                # Telemetry HUD, drawer controls, live gradient bar, PNG export
-└── .github/workflows/deploy.yml       # GitHub Pages deployment via Bun + Vite
+├── cloudflare.config.ts               # Cloudflare Workers Static Assets config
+└── .github/workflows/deploy.yml       # Cloudflare Workers deployment via Bun + Vite + cf
 ```
 
 ---
